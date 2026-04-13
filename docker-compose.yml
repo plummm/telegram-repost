@@ -1,0 +1,13 @@
+services:
+  oneclick-post:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: oneclick-post:latest
+    container_name: oneclick-post
+    restart: unless-stopped
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+      - ./storage:/app/storage
